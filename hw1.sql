@@ -42,12 +42,12 @@ BEGIN
     UPDATE Accounts SET balance = balance - inAmount WHERE accountId = inFromAccountId;
     -- Cộng tiền người nhận
     UPDATE Accounts SET balance = balance + inAmount WHERE accountId = inToAccountId;
-    COMMIT;
     
     -- Cập nhật giao dịch
 	INSERT INTO Transactions(fromAccountId, toAccountId, amount, transactionDate)
 	VALUES (inFromAccountId, inToAccountId, inAmount, NOW());
-    
+
+	COMMIT;
 END $$
 DELIMITER ;
 
